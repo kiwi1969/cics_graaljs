@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.kiwi1969.js</groupId>
+        <artifactId>javascript-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>javascript-bundle</artifactId>
+
+    <packaging>cics-bundle</packaging>
+
+    <dependencies>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>javascript</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
+    </dependencies>
+
+<build>
+    <plugins>
+        <plugin>
+            <groupId>com.ibm.cics</groupId>
+            <artifactId>cics-bundle-maven-plugin</artifactId>
+            <version>2.0.1</version>
+            <extensions>true</extensions>
+            <configuration>
+                <defaultjvmserver>${jvmserver}</defaultjvmserver>
+            </configuration>
+            <executions>
+                <execution>
+                    <id>deploy-to-cics</id>
+                    <phase>verify</phase>
+                    <goals>
+                        <goal>deploy</goal>
+                    </goals>
+                    <configuration>
+                        <!-- CMCI JVM Server URL -->
+                        <url>${cics.url}</url>
+                        <username>${cics.userid}</username>
+                        <password>${cics.password}</password>
+                        
+                        <!-- Target BUNDLE definition (must already exist in the CSD) -->
+                        <bunddef>${cics.bunddef}</bunddef>
+                        <csdgroup>${cics.csdgroup}</csdgroup>
+
+                        <!-- Include ONLY if using CICSPlex SM; omit for a single SMSS region
+                        <cicsplex>${cics.cicsplex}</cicsplex>
+                        <region>${cics.region}</region>
+                        -->
+
+                        <!-- Optional: Set to true if using self-signed TLS certificates -->
+                        <insecure>true</insecure>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-install-plugin</artifactId>
+            <version>3.1.4</version>
+        </plugin>
+    </plugins>
+</build>
+</project>
