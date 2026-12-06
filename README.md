@@ -15,6 +15,8 @@ Built as a pure-Java, architecture-independent WAR (with zero JVMCI compiler or 
   * **CICS Link2Liberty:** Invoke JavaScript workloads natively from COBOL, PL/I, or CICS programs via `LINK` channels/containers.
 * **Full ECMAScript & Java Interop:** Supports modern ECMAScript standards, `Intl` internationalization (via bundled ICU4J), and direct interoperability with Java / JCICS classes.
 * **Debug Adapter Protocol (DAP):** Includes GraalVM DAP tooling for attaching step-through JavaScript debuggers.
+* **Extensible by using Java classes** You can execute any Java classes available in JVM directly from Javascript. 
+* **Extensible by using Liberty:** You can add Java classes via **Liberty *features*** or by adding your own JAR files to shared library folder(s) defined in `server.xml`.
 
 ---
 
@@ -64,15 +66,33 @@ This produces:
   javascript-bundle/target/javascript-bundle-1.0.0.zip
   ```
 
-### Recommended `jvm.options`
-
-When deploying to Open Liberty or a CICS Liberty JVM server on Java 25, include the following options in `jvm.options`:
-
-```text
---enable-native-access=ALL-UNNAMED
---sun-misc-unsafe-memory-access=allow
--Dpolyglot.engine.WarnInterpreterOnly=false
+Then first time, you need to define a BUNDLE resource in CSD
 ```
+CEDA DEFINE BUNDLE(YOURBUND) GROUP(YOURGRP)
+     BUNDLEDIR(/var/cicsts/bundles/javascript-bundle_1.0.0)
+     STATUS(ENABLED)
+```
+*(Replace /var/cicsts/bundles with the exact directory eg what configured in your CMCI JVM server's -Dcom.ibm.cics.jvmserver.cmci.bundles.dir property.)*
+
+Note: If you have CMCI server configured with -Dcom.ibm.cics.jvmserver.cmci.bundles.dir property, then you can update settings.xml based upon settings.example.xml (to have correct server, port, credentials) and then use maven to deploy directly to above path
+```bash
+mvn verify
+```
+
+For future build and deploys, you can then use
+```bash
+mvn clean verify
+```
+
+If you don't use CMCI, you would have to copy the bundle folder to Host, and then tag the files
+```bash
+scp -r javascript-bundle/target/javascript-bundle-1.0.0 YOUR_RACF_ID@YOUR_HOST:/var/cicsts/bundles/
+ssh YOUR_RACF_ID@YOUR_HOST \
+  "cd /var/cicsts/bundles/javascript-bundle-1.0.0 && \
+   chtag -t -c ISO8859-1 META-INF/cics.xml *.warbundle
+```
+*(Replace /var/cicsts/bundles with the exact directory)*
+
 
 ---
 

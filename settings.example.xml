@@ -1,0 +1,29 @@
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://w3.org"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://apache.org">
+
+    <profiles>
+        <profile>
+            <id>cics-deploy-config</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <!-- CMCI Connection & Credentials -->
+                <cics.url>https://your-cics-host:port</cics.url>
+                <cics.userid>YOUR_RACF_ID</cics.userid>
+                <cics.password>YOUR_PASSWORD</cics.password>
+
+                <!-- CICS Bundle & CSD Target -->
+                <cics.bunddef>YOURBUND</cics.bunddef>
+                <cics.csdgroup>YOURGRP</cics.csdgroup>
+
+                <!-- Include ONLY if targeting CICSPlex SM
+                <cics.cicsplex>YOURPLEX</cics.cicsplex>
+                <cics.region>YOURREGN</cics.region>
+                -->
+            </properties>
+        </profile>
+    </profiles>
+
+</settings>
