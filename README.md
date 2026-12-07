@@ -33,17 +33,50 @@ Built as a pure-Java, architecture-independent WAR (with zero JVMCI compiler or 
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/kiwi1969/cics_graaljs.git
-   cd cics_graaljs/javascript
+   cd cics_graaljs
    ```
 
-2. **Start Open Liberty in dev mode:**
+2. **Build GraalRS:**
    ```bash
+   mvn clean package
+   ```
+   
+3. **Start Open Liberty in dev mode:**
+   ```bash
+   cd javascript
    mvn liberty:dev
    ```
 
-3. **Open the web dashboard:**
+5. **Open the web dashboard:**
    * HTTP: `http://localhost:9080/javascript/`
    * HTTPS: `https://localhost:9443/javascript/`
+     
+6. **Click on `Swagger / OpenAPI page'**
+   Run API requests - view on web dashboard
+
+7. **Setup debugger in VSCode**
+   Update .vscode/launch.json to this
+   ```{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "attach",
+            "name": "Attach Dev 1 (Port 9229)",
+            "debugServer": 9229
+        },
+        {
+            "type": "node",
+            "request": "attach",
+            "name": "Attach Dev 2 (Port 9230)",
+            "debugServer": 9230
+        }
+    ]
+   }```
+   When you select debug in API, the script will pause on first line and log will ask you to connect.
+   There are a range of ports, but it uses the first available from port 9229.
+   So then In VSCode can select `Run And Debug' and then `Attach Dev 1 (Port 9229).
+   You can then step through the code and inspect variables etc
 
 ---
 
