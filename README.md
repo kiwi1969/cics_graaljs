@@ -28,6 +28,20 @@ Built as a pure-Java, architecture-independent WAR (with zero JVMCI compiler or 
 
 ---
 
+## Screenshots
+
+![Web Dashboard](docs/screenshots/GraalRS.png)
+![Script Cache](docs/screenshots/Script-cache.png)
+![Script Cache View Light](docs/screenshots/Source-view-light.png)
+![Script Cache View Dark](docs/screenshots/Source-view-dark.png)
+![Request Log](docs/screenshots/Log.png)
+![Legal](docs/screenshots/Legal.png)
+![Swagger /about](docs/screenshots/Swagger-about.png)
+![Swagger /eval](docs/screenshots/Swagger-eval.png)
+![Swagger /evalpath](docs/screenshots/Swagger-evalpath.png)
+
+---
+
 ## Quick Start (Local Development)
 
 1. **Clone the repository:**
@@ -50,7 +64,7 @@ Built as a pure-Java, architecture-independent WAR (with zero JVMCI compiler or 
 5. **Open the web dashboard:**
    * HTTPS: `https://localhost:9443/javascript/`
      
-6. **Click on `Swagger / OpenAPI page'**
+6. **Click on `Swagger / OpenAPI page`**
    Run API requests - view on web dashboard
 
 7. **Setup debugger in VSCode**
