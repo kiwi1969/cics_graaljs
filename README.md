@@ -48,7 +48,6 @@ Built as a pure-Java, architecture-independent WAR (with zero JVMCI compiler or 
    ```
 
 5. **Open the web dashboard:**
-   * HTTP: `http://localhost:9080/javascript/`
    * HTTPS: `https://localhost:9443/javascript/`
      
 6. **Click on `Swagger / OpenAPI page'**
