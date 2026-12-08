@@ -46,8 +46,8 @@ Built as a pure-Java, architecture-independent WAR (with zero JVMCI compiler or 
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/kiwi1969/cics_graaljs.git
-   cd cics_graaljs
+   git clone https://github.com/kiwi1969/graalrs.git
+   cd graalrs
    ```
 
 2. **Build GraalRS:**
@@ -85,7 +85,8 @@ Built as a pure-Java, architecture-independent WAR (with zero JVMCI compiler or 
             "debugServer": 9230
         }
     ]
-   }```
+   }
+   ```
    When you select debug in API, the script will pause on first line and log will ask you to connect.
    There are a range of ports, but it uses the first available from port 9229.
    So then In VSCode can select `Run And Debug' and then `Attach Dev 1 (Port 9229).
