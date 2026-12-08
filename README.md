@@ -12,7 +12,7 @@ Built as a pure-Java, architecture-independent WAR (with zero JVMCI compiler or 
 * **Multiple Invocation Paths:**
   * **RESTful APIs (JAX-RS):** Execute JavaScript payloads over HTTP/HTTPS.
   * **Interactive Web UI & OpenAPI:** Test, inspect, and run scripts directly from the built-in web dashboard or MicroProfile OpenAPI UI.
-  * **CICS Link2Liberty:** Invoke JavaScript workloads natively from COBOL, PL/I, or CICS programs via `LINK` channels/containers.
+  * **CICS Link2Liberty:** Invoke JavaScript workloads natively from CICS COBOL, PL/I, C or HLASM programs via `LINK` channels/containers.
 * **Full ECMAScript & Java Interop:** Supports modern ECMAScript standards, `Intl` internationalization (via bundled ICU4J), and direct interoperability with Java / JCICS classes.
 * **Debug Adapter Protocol (DAP):** Includes GraalVM DAP tooling for attaching step-through JavaScript debuggers.
 * **Extensible by using Java classes:** You can execute any Java classes available in JVM directly from Javascript. 
